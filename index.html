@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VidCall - Connect with peoples</title>
     <link href="/src/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
 </head>
 
 <body class="font-poppins">
@@ -171,37 +172,45 @@
 
             </section>
 
-            <section class="carousal h-[75vh] bg-gray-100 border">
-                <!-- <div class="embla overflow-hidden mx-auto">
-                    <div class="embla__container flex">
-                        <div class="embla__slide min-w-0 flex-[0_0_100%]">
-                            <img class="embla__slide__img" src="https://picsum.photos/600/350?v=1"
-                                alt="Your alt text" />
+            <section class="carousal h-[75vh] bg-gray-100">
+                <div class="swiper w-full h-[75vh] overflow-hidden rounded-xl">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="public/vidcall1.webp" class="w-full h-full object-cover" alt="">
                         </div>
-                        <div class="embla__slide min-w-0 flex-[0_0_100%]">
-                            <img class="embla__slide__img" src="https://picsum.photos/600/350?v=1"
-                                alt="Your alt text" />
+                        <div class="swiper-slide">
+                            <img src="public/vidcall2.png" class="w-full h-full object-cover" alt="">
                         </div>
-                        <div class="embla__slide min-w-0 flex-[0_0_100%]">
-                            <img class="embla__slide__img" src="https://picsum.photos/600/350?v=1"
-                                alt="Your alt text" />
+                        <div class="swiper-slide">
+                            <img src="public/vidcall3.png" class="w-full h-full object-cover" alt="">
                         </div>
                     </div>
-                </div> -->
 
+                    <!-- Scrollbar -->
+                    <div class="swiper-scrollbar"></div>
+                </div>
             </section>
-
-            <section class="mt-5">
-
-            </section>
+            
         </div>
-
     </main>
 
     <!-- <footer>
         <div class="h-15 border border-purple-600"></div>
     </footer> -->
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.swiper', {
+            scrollbar: {
+                el: '.swiper-scrollbar',
+                draggable: true,
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            loop: true,
+        });
+    </script>
 </body>
 
 </html>

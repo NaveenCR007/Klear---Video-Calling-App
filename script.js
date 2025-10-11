@@ -1,7 +1,11 @@
-import EmblaCarousel from 'embla-carousel'
-
-const emblaNode = document.querySelector('.embla')
-const options = { loop: false }
-const emblaApi = EmblaCarousel(emblaNode, options)
-
-console.log(emblaApi.slideNodes()) // Access API
+const swiper = new Swiper('.swiper', {
+    scrollbar: {
+      el: '.swiper-scrollbar',
+      draggable: true,
+    },
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    loop: true,
+  });
