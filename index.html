@@ -172,7 +172,7 @@
 
             </section>
 
-            <section class="carousal h-[75vh] bg-gray-100">
+            <section class="carousal h-[75vh] mt-5">
                 <div class="swiper w-full h-[75vh] overflow-hidden rounded-xl">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
@@ -190,7 +190,78 @@
                     <div class="swiper-scrollbar"></div>
                 </div>
             </section>
-            
+
+            <section class="faq h-[75vh] mt-6 bg-gray-100 rounded-xl flex justify-center">
+                <div class="heading w-[42%]">
+                    <p class="text-blue-500 font-semibold my-4">Support</p>
+
+                    <h4 class="text-5xl font-semibold mb-4">FAQs</h4>
+
+                    <p class="text-sm w-[90%] text-gray-500">Our FAQ section covers everything you need to know — from common
+                        itemtions to detailed explanations, all in one place to help you find answers instantly.</p>
+                </div>
+
+                <div class="questions w-[55%] flex flex-col justify-start gap-4 mt-3">
+
+                    <div class="question1">
+                        <div class="ques h-15 bg-gray-200 rounded-lg flex justify-between items-center cursor-pointer"
+                            onclick="toggleAns(this)">
+                            <p class="font-semibold mx-4">1. How do I start a video call?</p>
+                            <span class="icon w-7 h-7 border border-gray-400 rounded-full mx-2">
+                                <img class="w-full h-full" src="public/add_24dp_5084C1_FILL0_wght400_GRAD0_opsz24.svg"
+                                    alt="">
+                            </span>
+                        </div>
+    
+                        <div class="answer h-15 w-full rounded-b-lg px-5 mx-auto text-gray-500 text-sm hidden">
+                            Simply sign in, select a contact from your list, and click the “Start Call” button. The call
+                            will begin instantly once the other person accepts.
+                        </div>
+                    </div>
+
+                    <div class="question2">
+                        <div class="ques h-15 bg-gray-200 rounded-lg flex justify-between items-center cursor-pointer"
+                            onclick="toggleAns(this)">
+                            <p class="font-semibold mx-4">2. Do I need to install any software?</p>
+                            <span class="icon w-7 h-7 border border-gray-400 rounded-full mx-2">
+                                <img class="w-full h-full" src="public/add_24dp_5084C1_FILL0_wght400_GRAD0_opsz24.svg"
+                                    alt="">
+                            </span>
+                        </div>
+                        <div class="answer h-15 w-full rounded-b-lg px-5 mx-auto text-gray-500 text-sm hidden">
+                            No, our app runs directly in your browser — no downloads or installations needed. Just open the site, log in, and start calling.
+                        </div>
+                    </div>
+
+                    <div class="question3">
+                        <div class="ques h-15 bg-gray-200 rounded-lg flex justify-between items-center cursor-pointer"
+                            onclick="toggleAns(this)">
+                            <p class="font-semibold mx-4">Is my video call secure?</p>
+                            <span class="icon w-7 h-7 border border-gray-400 rounded-full mx-2">
+                                <img class="w-full h-full" src="public/add_24dp_5084C1_FILL0_wght400_GRAD0_opsz24.svg"
+                                    alt="">
+                            </span>
+                        </div>
+                        <div class="answer h-15 w-full rounded-b-lg px-5 mx-auto text-gray-500 text-sm hidden">
+                            Yes, all calls are protected with end-to-end encryption, ensuring your conversations stay private and secure.
+                        </div>
+                    </div>
+
+                    <div class="question4">
+                        <div class="ques h-15 bg-gray-200 rounded-lg flex justify-between items-center cursor-pointer"
+                            onclick="toggleAns(this)">
+                            <p class="font-semibold mx-4">4. Can I add more people to the call?</p>
+                            <span class="icon w-7 h-7 border border-gray-400 rounded-full mx-2">
+                                <img class="w-full h-full" src="public/add_24dp_5084C1_FILL0_wght400_GRAD0_opsz24.svg"
+                                    alt="">
+                            </span>
+                        </div>
+                        <div class="answer h-15 w-full rounded-b-lg px-5 mx-auto text-gray-500 text-sm hidden">
+                            Absolutely! You can create group calls and invite multiple participants with a single click — perfect for meetings or hangouts.
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -211,6 +282,7 @@
             loop: true,
         });
     </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
