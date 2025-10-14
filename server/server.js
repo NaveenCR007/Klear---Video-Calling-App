@@ -8,8 +8,11 @@ const port = 3000
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// make entire 'client' folder static to apply images, css, etc..
+app.use(express.static(path.join(__dirname, '../client')))
+
 app.get('/', (req, res)=> {
-    res.sendFile('./index.html', {root : __dirname})
+    res.sendFile('index.html', { root: path.join(__dirname, '../client') })
 })
 
 app.listen(port, ()=> {
