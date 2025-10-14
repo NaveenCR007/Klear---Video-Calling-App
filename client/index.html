@@ -328,7 +328,9 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
     <script>
+        const socket = io();
         const swiper = new Swiper('.swiper', {
             scrollbar: {
                 el: '.swiper-scrollbar',
