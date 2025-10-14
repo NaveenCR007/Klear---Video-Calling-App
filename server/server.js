@@ -1,8 +1,15 @@
 import express from "express"
 import { fileURLToPath } from 'url';
 import path from 'path';
+import {Server} from 'socket.io'
+import { createServer } from "http";
+
 const app = express()
 const port = 3000
+
+// creating a HTTP server and connecting it with socket.io
+const server = createServer(app)
+const io = new Server(server)
 
 // Convert import.meta.url to a proper file path
 const __filename = fileURLToPath(import.meta.url);
@@ -13,6 +20,10 @@ app.use(express.static(path.join(__dirname, '../client')))
 
 app.get('/', (req, res)=> {
     res.sendFile('index.html', { root: path.join(__dirname, '../client') })
+})
+
+io.on('connection', (socket)=> {
+    console.log(`user created with id ${socket.id}`);
 })
 
 app.listen(port, ()=> {
