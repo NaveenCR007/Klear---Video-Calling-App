@@ -17,3 +17,22 @@ function toggleAns(el) {
   }
 }
 
+
+// Joining a room
+function handleSubmit(e) {
+  e.preventDefault();
+
+  let mail = document.getElementById('mail').value
+  let id = document.getElementById('room').value
+
+  console.log(JSON.stringify({mail, id}));
+}
+
+// Creating a room
+function handleCreate(e) {
+  e.preventDefault();
+
+  let mail = document.getElementById('mail').value
+
+  console.log(JSON.stringify({mail}));
+}
