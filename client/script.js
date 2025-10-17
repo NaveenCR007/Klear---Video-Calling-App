@@ -17,22 +17,51 @@ function toggleAns(el) {
   }
 }
 
+// Init socket.io
+const socket = io();
+console.log("User created");
+
+// Creating a room ID - (6 digit)
+function generateID() {
+  return Math.floor(100000 + Math.random() * 900000);
+}
 
 // Joining a room
-function handleSubmit(e) {
+function handleJoin(e) {
   e.preventDefault();
-
-  let mail = document.getElementById('mail').value
   let id = document.getElementById('room').value
 
-  console.log(JSON.stringify({mail, id}));
+  if(!id) {
+    return alert("Enter a room id")
+  }
+
+  socket.emit('join-room', id)
 }
+
+let join = document.getElementById('join')
+
+join.addEventListener('click', () => {
+  let div = document.getElementsByClassName('id')[0]
+  div.classList.add('hidden')
+
+  let joinRoom = document.getElementsByClassName('joinID')[0]
+  joinRoom.classList.remove('hidden')
+  joinRoom.classList.add('flex')
+})
+
 
 // Creating a room
-function handleCreate(e) {
-  e.preventDefault();
+let createRoom = document.getElementById('create')
 
-  let mail = document.getElementById('mail').value
+createRoom.addEventListener('click', () => {
+  let joinRoom = document.getElementsByClassName('joinID')[0]
+  joinRoom.classList.add('hidden')
+  joinRoom.classList.remove('flex')
 
-  console.log(JSON.stringify({mail}));
-}
+  let roomID = generateID()
+  console.log("New room created with id:" + roomID);
+  let div = document.getElementsByClassName('id')[0]
+
+  div.classList.toggle('hidden')
+  div.textContent = roomID
+})

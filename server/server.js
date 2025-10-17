@@ -23,18 +23,19 @@ app.get('/', (req, res)=> {
     res.sendFile('index.html', { root: path.join(__dirname, '../client') })
 })
 
-// render room joining page
+// render room joining/creating page
 app.get('/join', (req, res)=> {
-    res.sendFile('joinRoom.html', {root : path.join(__dirname, '../client')})
+    res.sendFile('room.html', {root : path.join(__dirname, '../client')})
 })
 
-// render room creating page
-app.get('/create', (req, res)=> {
-    res.sendFile('createRoom.html', {root : path.join(__dirname, '../client')})
-})
 
 io.on('connection', (socket)=> {
     console.log(`user created with id ${socket.id}`);
+
+    socket.on('join-room', (roomID)=> {
+        socket.join(roomID);
+        console.log(`${socket.id} joined room ${roomID}`);
+    })
 })
 
 server.listen(port, ()=> {
