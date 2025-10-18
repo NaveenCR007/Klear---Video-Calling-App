@@ -1,7 +1,7 @@
 import express from "express"
 import { fileURLToPath } from 'url';
 import path from 'path';
-import {Server} from 'socket.io'
+import { Server } from 'socket.io'
 import { createServer } from "http";
 
 const app = express()
@@ -9,7 +9,12 @@ const port = 3000
 
 // creating a HTTP server and connecting it with socket.io
 const server = createServer(app)
-const io = new Server(server)
+const io = new Server(server, {
+    cors: {
+        origin: "*",
+        methods: ["GET", "POST"]
+    }
+})
 
 // Convert import.meta.url to a proper file path
 const __filename = fileURLToPath(import.meta.url);
@@ -19,25 +24,20 @@ const __dirname = path.dirname(__filename);
 app.use(express.static(path.join(__dirname, '../client')))
 
 // render landing page
-app.get('/', (req, res)=> {
+app.get('/', (req, res) => {
     res.sendFile('index.html', { root: path.join(__dirname, '../client') })
 })
 
 // render room joining/creating page
-app.get('/join', (req, res)=> {
-    res.sendFile('room.html', {root : path.join(__dirname, '../client')})
+app.get('/join', (req, res) => {
+    res.sendFile('room.html', { root: path.join(__dirname, '../client') })
 })
 
 
-io.on('connection', (socket)=> {
+io.on('connection', (socket) => {
     console.log(`user created with id ${socket.id}`);
-
-    socket.on('join-room', (roomID)=> {
-        socket.join(roomID);
-        console.log(`${socket.id} joined room ${roomID}`);
-    })
 })
 
-server.listen(port, ()=> {
+server.listen(port, () => {
     console.log(`Listening on http://127.0.0.1:${port}`);
 })
