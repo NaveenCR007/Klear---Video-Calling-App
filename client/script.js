@@ -36,7 +36,7 @@ const socket = io.connect('https://192.168.31.131:3000/', {
 
 // get the video elements
 let localVideoEl = document.getElementById('local-vid')
-let RemoteVideoEl = document.getElementById('remote-vid')
+let remoteVideoEl = document.getElementById('remote-vid')
 
 
 let localStream; // to hold local video/audio stream
@@ -58,10 +58,10 @@ let peerConfig = {
 }
 
 
-// when client starts a call
+// when client1 starts a call
 const call = async (e) => {
 
-  // get the user media -> step 1
+  // get the user media
   await fetchUserMedia()
 
   // create peer connection with our STUN Servers
@@ -82,6 +82,45 @@ const call = async (e) => {
   } catch(err) {
     console.log(err);
   }
+}
+
+
+// create the same things(all the 4 steps) to the remote peer(client2)
+// This funtion will be called in 'socketListner.js'
+const answerOffer = async(offerObj)=> {
+  await fetchUserMedia()
+  await createPeerConnection(offerObj)
+
+  const answer = await peerConnection.createAnswer()
+
+  // Since this is client 2, the local for this will be 'answer'
+  peerConnection.setLocalDescription(answer)
+  console.log(offerObj);
+  console.log(answer);
+
+
+  // assing the 'answer' to the 'offerObj'
+  // This 'offerObj' already has client1's name, ice candidates and offer
+  // we are adding client2's info here
+  offerObj.answer = answer
+
+  // send this to the server and expect ICE candidates of client1 in return
+  // This will send ICE candidates of client1, add those candidates to the client2's peerConnection.
+  // Boom! now you know how to get to the client1
+  let offererICECandidates = await socket.emitWithAck('newAnswer', offerObj)
+
+  // adding the client1's ICE Canididates to 'answerIceCandidates[]'
+  offererICECandidates.forEach(candidate => {
+    peerConnection.addIceCandidate(candidate)
+    console.log("Added new ICE Candidate");
+  })
+}
+
+
+// Adding the remoteDesc for the client1
+const addAnswer = (offerObj)=> {
+  // At this point, the 'answer' and 'offer' are exchanged
+  peerConnection.setRemoteDescription(offerObj.answer)
 }
 
 
@@ -118,10 +157,11 @@ function createPeerConnection(offerObj) {
 
     // Create an empty stream which will contain video and audio, if remote peer send it!
     remoteStream = new MediaStream()
-    RemoteVideoEl.srcObject = remoteStream
+    remoteVideoEl.srcObject = remoteStream
 
 
     // now add our local tracks(audio, video) to the peer connection
+    // Add the tracks(Local) -> Step 3
     localStream.getTracks().forEach(track => {
       // add all the tracks from the local stream to the peer connection
       // addTrack(track, path where track exist)
@@ -151,11 +191,13 @@ function createPeerConnection(offerObj) {
     })
 
 
-    // Add the tracks -> Step 3
+    // Get the tracks(Remote)
+    // The 'track' event will only fire after the remote peer has accepted your offer and sent back an answer SDP.
     peerConnection.addEventListener('track', e => {
       console.log("Got tracks from the other peer!!!, we did it....");
 
       // add all those tracks to the remoteStream
+      // e -> RTCTrackEvent
       e.streams[0].getTracks().forEach(track => {
         remoteStream.addTrack(track, remoteStream)
         console.log("This is the moment... we are adding the other peer's tracks, yoho!!!");
@@ -165,8 +207,9 @@ function createPeerConnection(offerObj) {
 
     // If we are the receiver(client 2), the we will get the 'OfferObj'
     // Set that to the remoteDescription
+    // 'offerObj' has both 'answer' and 'offer'
     if (offerObj) {
-      await peerConnection.setRemoteDescription(offerObj)
+      await peerConnection.setRemoteDescription(offerObj.offer)
     }
 
     resolve()
