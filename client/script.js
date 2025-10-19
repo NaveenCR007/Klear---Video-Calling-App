@@ -18,10 +18,11 @@ function toggleAns(el) {
 }
 
 // Init socket.io
-const socket = io();
+const socket = io.connect('https://192.168.31.131:3000/');
 console.log("User created");
 
 
 // since we can only access the media(like mic, camera), it will not work on 'http', we need 'https'
 
-// so we need to install some certificates to make our connection https
+// so we need to install some certificates to make our connection 'https'
+

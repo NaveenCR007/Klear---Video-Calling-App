@@ -1,18 +1,29 @@
 import express from "express"
 import { fileURLToPath } from 'url';
 import path from 'path';
+import fs from "fs"
 import { Server } from 'socket.io'
-import { createServer } from "http";
+import { createServer } from "https";
 
 const app = express()
 const port = 3000
 
-// creating a HTTP server and connecting it with socket.io
-const server = createServer(app)
+// Read your certificate and key
+const options = {
+  key: fs.readFileSync(path.join(process.cwd(), "cert.key")),
+  cert: fs.readFileSync(path.join(process.cwd(), "cert.crt")),
+};
+
+
+// creating a HTTPS server and connecting it with socket.io
+const server = createServer(options, app)
 const io = new Server(server, {
     cors: {
-        origin: "*",
-        methods: ["GET", "POST"]
+        origin: [
+            "https://localhost:3000",
+            "https://192.168.31.131:3000"
+        ],
+        methods : ['GET', 'POST']
     }
 })
 
@@ -28,9 +39,9 @@ app.get('/', (req, res) => {
     res.sendFile('index.html', { root: path.join(__dirname, '../client') })
 })
 
-// render room joining/creating page
-app.get('/join', (req, res) => {
-    res.sendFile('room.html', { root: path.join(__dirname, '../client') })
+// render calling/receiving page
+app.get('/call', (req, res) => {
+    res.sendFile('call.html', { root: path.join(__dirname, '../client') })
 })
 
 
@@ -39,5 +50,5 @@ io.on('connection', (socket) => {
 })
 
 server.listen(port, () => {
-    console.log(`Listening on http://127.0.0.1:${port}`);
+    console.log(`Listening on https://127.0.0.1:${port}`);
 })

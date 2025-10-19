@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Page</title>
+    <link href="/src/output.css" rel="stylesheet">
+</head>
+<body>
+    <div class="buttons flex justify-center items-center mx-auto gap-2 h-20 w-3/4">
+         <button id="call" class="text-sm bg-sky-400 text-black font-semibold rounded-4xl w-20 h-10">Call</button>
+
+         <button id="hang-up" class="text-sm bg-gray-300 text-black font-semibold rounded-4xl w-20 h-10">Hang Up</button>
+
+         <button id="answer" class="text-sm bg-green-400 text-black font-semibold rounded-4xl w-20 h-10">Answer</button>
+    </div>
+
+    <div class="videos w-full flex justify-around items-center mt-10">
+        <div class="local-vid w-[45%] h-80">
+            <video class="w-full h-full rounded-xl" src="" autoplay controls></video>
+        </div>
+        <div class="remote-vid w-[45%] h-80">
+            <video class="w-full h-full rounded-xl" src="" autoplay controls></video>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
