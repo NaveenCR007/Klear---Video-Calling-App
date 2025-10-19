@@ -20,8 +20,8 @@ const server = createServer(options, app)
 const io = new Server(server, {
     cors: {
         origin: [
-            "https://localhost:3000",
-            "https://192.168.31.131:3000"
+            "https://localhost",
+            "https://192.168.31.131"
         ],
         methods : ['GET', 'POST']
     }
@@ -46,7 +46,14 @@ app.get('/call', (req, res) => {
 
 
 io.on('connection', (socket) => {
-    console.log(`user created with id ${socket.id}`);
+    let name = socket.handshake.auth.userName;
+    let password = socket.handshake.auth.password
+
+    // if the password is wrong, close the connection
+    if(password !== "Naveen@135") {
+        socket.disconnect(true);
+        return;
+    }
 })
 
 server.listen(port, () => {
