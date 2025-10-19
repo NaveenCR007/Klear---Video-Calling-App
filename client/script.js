@@ -25,7 +25,7 @@ let password = "Naveen@135"
 
 // Init socket.io
 const socket = io.connect('https://192.168.31.131:3000/', {
-  auth : { // send username, password to the server
+  auth: { // send username, password to the server
     userName, password
   }
 });
@@ -41,10 +41,11 @@ let RemoteVideoEl = document.getElementById('remote-vid')
 
 let localStream; // to hold local video/audio stream
 let remoteStream; // to hold remote video/audio stream
-let peerConnection; // this is where two clients use to talk
+let peerConnection; // this variable contains perr connection created by clients and the tracks
 let didIOffer = false;
 
-// STUN servers(they show the way to connect to client) initialization
+// STUN servers(they give ICE candidates, which show the ways to connect to client) initialization
+
 let peerConfig = {
   iceServers: [
     {
@@ -57,17 +58,34 @@ let peerConfig = {
 }
 
 
-// when client initializes a call
-const call = async() => {
-  // get the user media
+// when client starts a call
+const call = async (e) => {
+
+  // get the user media -> step 1
   await fetchUserMedia()
 
-  // create offer time
+  // create peer connection with our STUN Servers
+  await createPeerConnection();
 
+
+  // create an offer -> Step 4
+  // If client 1 click on call button then he is the offerer
+  try {
+    console.log('Creating an offer!!!');
+    const offer = await peerConnection.createOffer();
+    console.log(offer);
+
+    // set the 'offer' as local description
+    peerConnection.setLocalDescription(offer);
+    didIOffer = true; // we are the one who created offer
+    socket.emit('newOffer', offer) // send the offer to the server
+  } catch(err) {
+    console.log(err);
+  }
 }
 
 
-// Getting user's camera and mic access
+// Getting user's camera and mic access -> Step 1
 function fetchUserMedia() {
   return new Promise(async (resolve, reject) => {
 
@@ -88,5 +106,73 @@ function fetchUserMedia() {
 }
 
 
-// call the 'call' function when user click on call button
+// create perr connection -> Step 2
+// If you are creating an offer(let's say client 1), then you don't need 'offerObj'
+function createPeerConnection(offerObj) {
+  return new Promise(async (resolve, reject) => {
+    // RTC peerConnection is the thing that creates connection
+    // We will pass 'peerConfig' object which contains STUN server, which will fetch ICE Candidates
+
+    // This will create connection
+    peerConnection = new RTCPeerConnection(peerConfig)
+
+    // Create an empty stream which will contain video and audio, if remote peer send it!
+    remoteStream = new MediaStream()
+    RemoteVideoEl.srcObject = remoteStream
+
+
+    // now add our local tracks(audio, video) to the peer connection
+    localStream.getTracks().forEach(track => {
+      // add all the tracks from the local stream to the peer connection
+      // addTrack(track, path where track exist)
+      peerConnection.addTrack(track, localStream)
+    })
+
+
+    // For debugging - To see how signl state changes
+    peerConnection.addEventListener('signalingstatechange', (event) => {
+      console.log(event);
+      console.log(peerConnection.signalingstate);
+    })
+
+
+    // If a new ICE Server found, send it to the server
+    peerConnection.addEventListener('icecandidate', (e) => {
+      console.log("ICE Candidate found!!!!");
+      console.log(e);
+
+      if (e.candidate) {
+        socket.emit('sendIceCandidateToSignalServer', {
+          iceCandidate: e.candidate,
+          iceUserName: userName,
+          didIOffer
+        })
+      }
+    })
+
+
+    // Add the tracks -> Step 3
+    peerConnection.addEventListener('track', e => {
+      console.log("Got tracks from the other peer!!!, we did it....");
+
+      // add all those tracks to the remoteStream
+      e.streams[0].getTracks().forEach(track => {
+        remoteStream.addTrack(track, remoteStream)
+        console.log("This is the moment... we are adding the other peer's tracks, yoho!!!");
+      })
+    })
+
+
+    // If we are the receiver(client 2), the we will get the 'OfferObj'
+    // Set that to the remoteDescription
+    if (offerObj) {
+      await peerConnection.setRemoteDescription(offerObj)
+    }
+
+    resolve()
+  })
+}
+
+
+// call the 'call()' function when user clicks on call button
 document.getElementById('call').addEventListener('click', call);
