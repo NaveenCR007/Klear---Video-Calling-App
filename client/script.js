@@ -20,3 +20,8 @@ function toggleAns(el) {
 // Init socket.io
 const socket = io();
 console.log("User created");
+
+
+// since we can only access the media(like mic, camera), it will not work on 'http', we need 'https'
+
+// so we need to install some certificates to make our connection https
