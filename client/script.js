@@ -18,7 +18,7 @@ function toggleAns(el) {
 }
 
 // create a user name
-let name = "Naveen" + Math.floor(1000 + Math.random() * 9000)
+let userName = "Naveen" + Math.floor(1000 + Math.random() * 9000)
 document.getElementById('user-name').textContent = name
 
 let password = "Naveen@135"
@@ -76,10 +76,10 @@ const call = async (e) => {
     console.log(offer);
 
     // set the 'offer' as local description
-    peerConnection.setLocalDescription(offer);
+    await peerConnection.setLocalDescription(offer);
     didIOffer = true; // we are the one who created offer
     socket.emit('newOffer', offer) // send the offer to the server
-  } catch(err) {
+  } catch (err) {
     console.log(err);
   }
 }
@@ -87,14 +87,14 @@ const call = async (e) => {
 
 // create the same things(all the 4 steps) to the remote peer(client2)
 // This funtion will be called in 'socketListner.js'
-const answerOffer = async(offerObj)=> {
+const answerOffer = async (offerObj) => {
   await fetchUserMedia()
   await createPeerConnection(offerObj)
 
   const answer = await peerConnection.createAnswer()
 
   // Since this is client 2, the local for this will be 'answer'
-  peerConnection.setLocalDescription(answer)
+  await peerConnection.setLocalDescription(answer)
   console.log(offerObj);
   console.log(answer);
 
@@ -118,9 +118,9 @@ const answerOffer = async(offerObj)=> {
 
 
 // Adding the remoteDesc for the client1
-const addAnswer = (offerObj)=> {
+const addAnswer = async (offerObj) => {
   // At this point, the 'answer' and 'offer' are exchanged
-  peerConnection.setRemoteDescription(offerObj.answer)
+  await peerConnection.setRemoteDescription(offerObj.answer)
 }
 
 
@@ -129,7 +129,7 @@ function fetchUserMedia() {
   return new Promise(async (resolve, reject) => {
 
     try {
-      let stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      let stream = await navigator.mediaDevices.getUserMedia({ video: true });
 
       // add the video stream to local video element
       localVideoEl.srcObject = stream
@@ -166,13 +166,6 @@ function createPeerConnection(offerObj) {
       // add all the tracks from the local stream to the peer connection
       // addTrack(track, path where track exist)
       peerConnection.addTrack(track, localStream)
-    })
-
-
-    // For debugging - To see how signl state changes
-    peerConnection.addEventListener('signalingstatechange', (event) => {
-      console.log(event);
-      console.log(peerConnection.signalingstate);
     })
 
 
@@ -216,6 +209,12 @@ function createPeerConnection(offerObj) {
   })
 }
 
+
+// adding the ICE candidates that are received from either client1 or client2
+const addNewIceCandidates = (iceCandidate) => {
+  peerConnection.addIceCandidate(iceCandidate)
+  console.log("Added new received ice candidate");
+}
 
 // call the 'call()' function when user clicks on call button
 document.getElementById('call').addEventListener('click', call);
