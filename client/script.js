@@ -19,7 +19,7 @@ function toggleAns(el) {
 
 // create a user name
 let userName = "Naveen" + Math.floor(1000 + Math.random() * 9000)
-document.getElementById('user-name').textContent = name
+document.getElementById('user-name').textContent = userName;
 
 let password = "Naveen@135"
 
@@ -158,7 +158,6 @@ function createPeerConnection(offerObj) {
 
     // Create an empty stream which will contain video and audio, if remote peer send it!
     remoteStream = new MediaStream()
-    remoteVideoEl.srcObject = remoteStream
 
 
     // now add our local tracks(audio, video) to the peer connection
@@ -177,7 +176,7 @@ function createPeerConnection(offerObj) {
 
       if (e.candidate) {
         socket.emit('sendIceCandidateToSignalServer', {
-          iceCandidate: e.candidate,
+          iceCandidates: e.candidate,
           iceUserName: userName,
           didIOffer
         })
@@ -197,6 +196,10 @@ function createPeerConnection(offerObj) {
         console.log("This is the moment... we are adding the other peer's tracks, yoho!!!");
       })
     })
+
+
+    // add the remoteStream to the remote video element
+    remoteVideoEl.srcObject = remoteStream
 
 
     // If we are the receiver(client 2), the we will get the 'OfferObj'

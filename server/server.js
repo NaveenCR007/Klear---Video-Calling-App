@@ -145,11 +145,11 @@ io.on('connection', (socket) => {
 
     // add the ICE Candidates to the the guy who called this(client1 or client2)
     socket.on('sendIceCandidateToSignalServer', iceCandidateObj => {
-        const { didIOffer, iceCandidates, iceUsername } = iceCandidateObj;
+        const { didIOffer, iceCandidates, iceUserName } = iceCandidateObj;
 
         // if we made the offer(client1)
         if (didIOffer) {
-            const offerer = offers.find(o => o.offererUserName === iceUsername)
+            const offerer = offers.find(o => o.offererUserName === iceUserName)
 
             if (offerer) {
                 // add all the offerer's ice candiates to the 'offerObj
@@ -173,7 +173,7 @@ io.on('connection', (socket) => {
             // Person A (the offerer) starts the call — no one’s on the other end yet, so we store his ICE candidates in case someone picks up later.
 
             // When Person B (the answerer) joins, both ends are now known — so B’s ICE candidates are sent live to A as they appear, no storing needed.
-            const answerer = offers.find(o => o.answererUserName === iceUsername)
+            const answerer = offers.find(o => o.answererUserName === iceUserName)
 
             if (!answerer) {
                 console.log("No offer found for this answerer yet. Hold onto ICE candidate or ignore for now.");
