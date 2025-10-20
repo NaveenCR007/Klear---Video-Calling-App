@@ -158,7 +158,7 @@ function createPeerConnection(offerObj) {
 
     // Create an empty stream which will contain video and audio, if remote peer send it!
     remoteStream = new MediaStream()
-    
+
     // add the remoteStream to the remote video element
     remoteVideoEl.srcObject = remoteStream
 
