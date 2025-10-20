@@ -158,6 +158,9 @@ function createPeerConnection(offerObj) {
 
     // Create an empty stream which will contain video and audio, if remote peer send it!
     remoteStream = new MediaStream()
+    
+    // add the remoteStream to the remote video element
+    remoteVideoEl.srcObject = remoteStream
 
 
     // now add our local tracks(audio, video) to the peer connection
@@ -196,10 +199,6 @@ function createPeerConnection(offerObj) {
         console.log("This is the moment... we are adding the other peer's tracks, yoho!!!");
       })
     })
-
-
-    // add the remoteStream to the remote video element
-    remoteVideoEl.srcObject = remoteStream
 
 
     // If we are the receiver(client 2), the we will get the 'OfferObj'
