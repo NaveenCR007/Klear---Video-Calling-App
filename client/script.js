@@ -92,6 +92,7 @@ const answerOffer = async (offerObj) => {
   await createPeerConnection(offerObj)
 
   const answer = await peerConnection.createAnswer()
+  console.log("Created an answer!!");
 
   // Since this is client 2, the local for this will be 'answer'
   await peerConnection.setLocalDescription(answer)
@@ -203,6 +204,7 @@ function createPeerConnection(offerObj) {
     // 'offerObj' has both 'answer' and 'offer'
     if (offerObj) {
       await peerConnection.setRemoteDescription(offerObj.offer)
+      console.log("Added remoteDescription for answerer");
     }
 
     resolve()

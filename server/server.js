@@ -66,7 +66,7 @@ app.get('/call', (req, res) => {
 // A new user(socket) connected
 io.on('connection', (socket) => {
     let userName = socket.handshake.auth.userName;
-    let password = socket.handshake.auth.password
+    let password = socket.handshake.auth.password;
 
     // if the password is wrong, close the connection
     if (password !== "Naveen@135") {
@@ -179,7 +179,9 @@ io.on('connection', (socket) => {
                 console.log("No offer found for this answerer yet. Hold onto ICE candidate or ignore for now.");
                 return;
             }
-
+            
+            
+            // check whether he is still connected or not
             const socketToSendTo = connectedUsers.find(user => user.userName === answerer.offererUserName)
 
             // if he exist, send the candidates
@@ -193,5 +195,5 @@ io.on('connection', (socket) => {
 })
 
 server.listen(port, () => {
-    console.log(`Listening on https://127.0.0.1:${port}`);
+    console.log(`Listening on https://192.168.31.131:${port}`);
 })
